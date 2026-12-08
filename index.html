@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MediCare Healthcare Appointment Booking System">
+  <title>MediCare | Healthcare Appointment Booking</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <header class="header" id="header">
+    <div class="container nav-wrap">
+      <a href="#home" class="brand">
+        <span class="brand-mark"><i class="fa-solid fa-heart-pulse"></i></span>
+        <span class="brand-name">Medi<span>Care</span></span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#specialties" class="nav-link">Specialties</a></li>
+          <li><a href="#doctors" class="nav-link">Doctors</a></li>
+          <li><a href="#how" class="nav-link">How It Works</a></li>
+          <li><a href="#appointments" class="nav-link">My Appointments <span id="navBadge" class="nav-badge" hidden>0</span></a></li>
+        </ul>
+        <a href="#book" class="btn btn-primary nav-cta">Book Appointment</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-bg">
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+        <span class="dots"></span>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow"><i class="fa-solid fa-shield-heart"></i> Trusted Online Healthcare Booking</span>
+          <h1>Your health, <span class="text-gradient">booked in a few clicks.</span></h1>
+          <p class="hero-text">Choose a specialist, pick a time that works for you and get instant confirmation. MediCare makes booking a doctor's appointment simple, fast and stress-free.</p>
+
+          <div class="hero-buttons">
+            <a href="#book" class="btn btn-primary btn-lg"><i class="fa-regular fa-calendar-check"></i> Book Appointment</a>
+            <a href="#doctors" class="btn btn-outline btn-lg">Meet Our Doctors</a>
+          </div>
+
+          <ul class="hero-checks">
+            <li><i class="fa-solid fa-circle-check"></i> Instant confirmation</li>
+            <li><i class="fa-solid fa-circle-check"></i> Easy cancellation</li>
+            <li><i class="fa-solid fa-circle-check"></i> No double bookings</li>
+          </ul>
+
+          <div class="hero-stats">
+            <div class="stat"><strong data-doctor-count>6</strong><span>Expert Doctors</span></div>
+            <div class="stat"><strong data-specialty-count>6</strong><span>Specialties</span></div>
+            <div class="stat"><strong>24/7</strong><span>Online Booking</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-frame">
+            <div class="visual-art"><i class="fa-solid fa-user-doctor"></i></div>
+            <img class="visual-photo" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=80" alt="Doctor">
+          </div>
+          <div class="float-card fc-1">
+            <span class="fc-icon fc-green"><i class="fa-solid fa-check"></i></span>
+            <div><strong>Booking confirmed</strong><span>Instant confirmation</span></div>
+          </div>
+          <div class="float-card fc-2">
+            <div class="avatar-stack" id="heroAvatars"></div>
+            <div><strong><span data-doctor-count>6</span> Specialists</strong><span>Ready to help you</span></div>
+          </div>
+          <div class="float-card fc-3">
+            <div class="fc-ecg">
+              <svg viewBox="0 0 160 50"><path class="ecg-line" d="M0 28 H34 L42 28 L50 8 L60 46 L68 28 H100 L108 28 L116 14 L124 38 L132 28 H160"/></svg>
+            </div>
+            <div><strong>Your health</strong><span>Always first</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="specialties">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Our Specialties</span>
+          <h2>Care for every <span class="text-gradient">need</span></h2>
+          <p>Select a specialty to see the doctors who can help you.</p>
+        </div>
+        <div class="spec-grid" id="specGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="doctors">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Our Doctors</span>
+          <h2>Meet our <span class="text-gradient">specialists</span></h2>
+          <p>Experienced doctors, one tap away. Pick a doctor and book your visit.</p>
+        </div>
+        <div class="chips doctor-filters reveal" id="doctorFilters" role="group"></div>
+        <div class="doctor-grid" id="doctorGrid"></div>
+      </div>
+    </section>
+
+    <section class="section how" id="how">
+      <div class="how-bg"></div>
+      <div class="container">
+        <div class="section-head reveal light">
+          <span class="section-tag">How It Works</span>
+          <h2>Book in <span class="text-gradient-light">3 simple steps</span></h2>
+          <p>No calls, no queues. Just a quick form and you are done.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step reveal">
+            <span class="step-num">01</span>
+            <div class="step-icon"><i class="fa-solid fa-user-doctor"></i></div>
+            <h3>Choose a doctor</h3>
+            <p>Browse our specialists and pick the one who fits your needs.</p>
+          </div>
+          <div class="step reveal">
+            <span class="step-num">02</span>
+            <div class="step-icon"><i class="fa-solid fa-calendar-days"></i></div>
+            <h3>Pick a date &amp; time</h3>
+            <p>Choose a convenient day and an open slot.</p>
+          </div>
+          <div class="step reveal">
+            <span class="step-num">03</span>
+            <div class="step-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <h3>Get confirmation</h3>
+            <p>Receive instant confirmation and manage everything under My Appointments.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="book">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Book Appointment</span>
+          <h2>Schedule your <span class="text-gradient">visit</span></h2>
+          <p>Fill in the details below to reserve your appointment.</p>
+        </div>
+
+        <div class="booking-grid">
+          <aside class="booking-info reveal">
+            <h3>Why book with MediCare?</h3>
+            <ul class="info-list">
+              <li><span class="info-icon"><i class="fa-solid fa-bolt"></i></span><div><strong>Instant confirmation</strong><p>Your booking is confirmed the moment you submit.</p></div></li>
+              <li><span class="info-icon"><i class="fa-solid fa-shield-halved"></i></span><div><strong>No double bookings</strong><p>Slots that are already taken cannot be selected.</p></div></li>
+              <li><span class="info-icon"><i class="fa-regular fa-calendar-xmark"></i></span><div><strong>Easy cancellation</strong><p>Cancel any time from My Appointments.</p></div></li>
+              <li><span class="info-icon"><i class="fa-solid fa-floppy-disk"></i></span><div><strong>Saved on this device</strong><p>Your appointments are stored in your browser.</p></div></li>
+            </ul>
+
+            <div class="hours-box">
+              <h4><i class="fa-regular fa-clock"></i> Clinic hours</h4>
+              <div class="hours-row"><span>Monday - Saturday</span><strong>9 AM - 6 PM</strong></div>
+              <div class="hours-row"><span>Lunch break</span><strong>1 PM - 2 PM</strong></div>
+              <div class="hours-row"><span>Sunday</span><strong>Closed</strong></div>
+            </div>
+          </aside>
+
+          <div class="booking-card reveal">
+            <form id="bookingForm" novalidate>
+              <div class="form-grid">
+                <div class="field" data-field="name">
+                  <label for="patientName">Full Name <span class="req">*</span></label>
+                  <div class="input-wrap"><i class="fa-regular fa-user"></i><input type="text" id="patientName" name="name" placeholder="e.g. Priya Sharma" maxlength="60"></div>
+                  <p class="error-msg"></p>
+                </div>
+
+                <div class="field" data-field="phone">
+                  <label for="patientPhone">Phone Number <span class="req">*</span></label>
+                  <div class="input-wrap"><i class="fa-solid fa-phone"></i><input type="tel" id="patientPhone" name="phone" placeholder="10-digit mobile number" maxlength="14"></div>
+                  <p class="error-msg"></p>
+                </div>
+
+                <div class="field full" data-field="doctor">
+                  <label for="doctorSelect">Select Doctor <span class="req">*</span></label>
+                  <div class="input-wrap"><i class="fa-solid fa-user-doctor"></i><select id="doctorSelect" name="doctor"></select></div>
+                  <p class="error-msg"></p>
+                  <div class="doctor-preview" id="doctorPreview" hidden></div>
+                </div>
+
+                <div class="field" data-field="date">
+                  <label for="appointmentDate">Appointment Date <span class="req">*</span></label>
+                  <div class="input-wrap"><i class="fa-regular fa-calendar"></i><input type="date" id="appointmentDate" name="date"></div>
+                  <p class="error-msg"></p>
+                </div>
+
+                <div class="field" data-field="time">
+                  <label for="appointmentTime">Time Slot <span class="req">*</span></label>
+                  <div class="input-wrap"><i class="fa-regular fa-clock"></i><select id="appointmentTime" name="time" disabled><option value="">Select doctor &amp; date first</option></select></div>
+                  <p class="error-msg"></p>
+                  <p class="field-hint" id="slotHint"></p>
+                </div>
+
+                <div class="field full" data-field="reason">
+                  <label for="reason">Reason for Visit <span class="optional">(optional)</span></label>
+                  <div class="input-wrap textarea-wrap"><i class="fa-regular fa-comment-dots"></i><textarea id="reason" name="reason" rows="3" maxlength="200" placeholder="Briefly describe your reason for the visit"></textarea></div>
+                  <p class="error-msg"></p>
+                </div>
+              </div>
+
+              <button class="btn btn-primary btn-lg btn-block" id="submitBtn" type="submit">
+                <span class="spinner" aria-hidden="true"></span>
+                <i class="fa-solid fa-calendar-check btn-icon"></i>
+                <span class="btn-label">Confirm Appointment</span>
+              </button>
+              <p class="form-note"><i class="fa-solid fa-lock"></i> Your details stay in this browser only.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="appointments">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">My Appointments</span>
+          <h2>Manage your <span class="text-gradient">bookings</span></h2>
+          <p>View upcoming visits, check past ones and cancel when plans change.</p>
+        </div>
+
+        <div class="appt-toolbar">
+          <div class="chips" id="apptFilters" role="group">
+            <button type="button" class="chip active" data-filter="all" aria-pressed="true">All <span class="chip-count" data-count="all">0</span></button>
+            <button type="button" class="chip" data-filter="upcoming" aria-pressed="false">Upcoming <span class="chip-count" data-count="upcoming">0</span></button>
+            <button type="button" class="chip" data-filter="completed" aria-pressed="false">Completed <span class="chip-count" data-count="completed">0</span></button>
+            <button type="button" class="chip" data-filter="cancelled" aria-pressed="false">Cancelled <span class="chip-count" data-count="cancelled">0</span></button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="clearHistoryBtn" hidden><i class="fa-regular fa-trash-can"></i> Clear history</button>
+        </div>
+
+        <div class="appt-list" id="apptList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand brand-light">
+            <span class="brand-mark"><i class="fa-solid fa-heart-pulse"></i></span>
+            <span class="brand-name">Medi<span>Care</span></span>
+          </a>
+          <p>Smart healthcare appointment booking. Find a doctor, choose a time and manage your visits in one place.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li><li><a href="#specialties">Specialties</a></li><li><a href="#doctors">Doctors</a></li><li><a href="#book">Book Appointment</a></li><li><a href="#appointments">My Appointments</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Clinic Hours</h4>
+          <ul class="footer-links plain">
+            <li><i class="fa-regular fa-clock"></i> Mon - Sat: 9 AM - 6 PM</li>
+            <li><i class="fa-solid fa-mug-hot"></i> Lunch: 1 PM - 2 PM</li>
+            <li><i class="fa-regular fa-calendar-xmark"></i> Sunday: Closed</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Important</h4>
+          <p class="footer-note"><i class="fa-solid fa-triangle-exclamation"></i> In a medical emergency, contact your local emergency number immediately. Online booking is not for emergencies.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year">2026</span> MediCare. Demo project - doctors and bookings are sample data.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="successModal" hidden role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card success-card" tabindex="-1">
+      <div class="success-icon">
+        <svg class="checkmark" viewBox="0 0 52 52"><circle class="check-circle" cx="26" cy="26" r="24" fill="none"/><path class="check-path" fill="none" d="M14 27l8 8 16-17"/></svg>
+      </div>
+      <h3 id="successTitle">Appointment Confirmed!</h3>
+      <p class="modal-sub">Your appointment has been booked successfully.</p>
+      <div class="summary" id="successSummary"></div>
+      <div class="modal-actions">
+        <a href="#appointments" class="btn btn-primary" data-close>View My Appointments</a>
+        <button type="button" class="btn btn-ghost" data-close>Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="confirmModal" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card confirm-card" tabindex="-1">
+      <div class="confirm-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <h3 id="confirmTitle">Are you sure?</h3>
+      <p class="modal-sub" id="confirmText"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="confirmNo" data-close>Go back</button>
+        <button type="button" class="btn btn-danger" id="confirmYes">Yes, continue</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
